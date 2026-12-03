@@ -143,7 +143,7 @@ for i in intList:
         if not args.yes:
             plt.show(block=True)
         else:
-            plt.savefig('sample_corner.png', dpi=300)
+            plt.savefig('../data/sample_corner.png', dpi=300)
             plt.close()
 
     # Make sure the matrix containing the fit params is broadcasted to be the
