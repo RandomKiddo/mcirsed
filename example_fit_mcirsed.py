@@ -6,11 +6,19 @@ import corner
 import mcirsed_ff
 import pandas as pd
 import sys
+import argparse
+
 from matplotlib import pyplot as plt
 
 '''
 Example script for fitting with MCIRSED
 '''
+
+# --- Update: argument parser for ability to use in batch scripts. ---
+parser = argparse.ArgumentParser()
+parser.add_argument('--yes', '-y', action='store_true',
+                    help='skip the overwrite conrfirmation (use in batch jobs)')
+args = parser.parse_args()
 
 ###############################################################################
 # NOTE: you should only need to edit lines between these comment bars (the line above)
@@ -51,7 +59,7 @@ MCSamples = 5000 # how many steps to sample for
 # There are more user inputs between comment lines below if changing the default way data is stored
 ###############################################################################
 
-if freshRun is True:
+if freshRun is True and not args.yes:  # Update for the argument parser.
     contin = input(
         'you will overwrite/create new file. Type yes to continue \n')
     if contin != 'yes':
@@ -132,7 +140,11 @@ for i in intList:
         figure2 = corner.corner(arr, labels=lab, quantiles=[0.16, 0.5, 0.84],
                                 show_titles=True, title_kwargs={"fontsize": 12}
                                 )
-        plt.show(block=True)
+        if not args.yes:
+            plt.show(block=True)
+        else:
+            plt.savefig('sample_corner.png', dpi=300)
+            plt.close()
 
     # Make sure the matrix containing the fit params is broadcasted to be the
     # same size no matter the free parameters.
